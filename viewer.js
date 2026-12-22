@@ -52,7 +52,7 @@ window.MeshViewer={gear,mount,parseSTL,parseOBJ};})();
 
   const rgb = (c, f) => 'rgb(' + c.map(x => Math.min(255, Math.round(x * f))).join(',') + ')';
 
-  function mount(canvas) {
+  function mount(canvas, {interactive = true} = {}) {
     const ctx = canvas.getContext('2d');
     if (!ctx) throw new Error('Canvas is unavailable.');
     const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -169,11 +169,13 @@ window.MeshViewer={gear,mount,parseSTL,parseOBJ};})();
       if (document.hidden && frame !== null) { cancelAnimationFrame(frame); frame = null; }
       else schedule();
     };
-    canvas.addEventListener('pointerdown', startDrag);
-    canvas.addEventListener('pointermove', moveDrag);
-    canvas.addEventListener('pointerup', endDrag);
-    canvas.addEventListener('pointercancel', endDrag);
-    canvas.addEventListener('wheel', wheel, {passive:false});
+    if (interactive) {
+      canvas.addEventListener('pointerdown', startDrag);
+      canvas.addEventListener('pointermove', moveDrag);
+      canvas.addEventListener('pointerup', endDrag);
+      canvas.addEventListener('pointercancel', endDrag);
+      canvas.addEventListener('wheel', wheel, {passive:false});
+    }
     document.addEventListener('visibilitychange', visibility);
     const observer = new ResizeObserver(draw);
     observer.observe(canvas);
@@ -188,11 +190,13 @@ window.MeshViewer={gear,mount,parseSTL,parseOBJ};})();
         if (frame !== null) cancelAnimationFrame(frame);
         observer.disconnect();
         document.removeEventListener('visibilitychange', visibility);
-        canvas.removeEventListener('pointerdown', startDrag);
-        canvas.removeEventListener('pointermove', moveDrag);
-        canvas.removeEventListener('pointerup', endDrag);
-        canvas.removeEventListener('pointercancel', endDrag);
-        canvas.removeEventListener('wheel', wheel);
+        if (interactive) {
+          canvas.removeEventListener('pointerdown', startDrag);
+          canvas.removeEventListener('pointermove', moveDrag);
+          canvas.removeEventListener('pointerup', endDrag);
+          canvas.removeEventListener('pointercancel', endDrag);
+          canvas.removeEventListener('wheel', wheel);
+        }
       }
     };
   }
