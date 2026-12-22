@@ -1,0 +1,1 @@
+window.PORTFOLIO = {"profile":{"name":"Landon Flynn","title":"Mechanical Engineering Student + Aerospace Engineering Student","intro":"Exploring engineering through mechanical design, aerospace concepts, electronics and computational problem-solving.","bio":"","github":"https://github.com/landonflynn16-stack","linkedin":"","email":"","resume":"","skills":[]},"projects":[]};
